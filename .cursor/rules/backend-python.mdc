@@ -1,0 +1,17 @@
+---
+description: Backend Python conventions and test requirements for FastAPI code
+globs: backend/**/*.py
+alwaysApply: false
+---
+
+# Backend Python
+
+- Keep public HTTP under `/api/v1`.
+- Prefer services in `backend/app/services/` over fat routers.
+- Validate trust boundaries: targets, auth, ownership.
+- For any behavior change in `backend/app/`, add/update tests first (red-green):
+  - helpers → `backend/tests/unit/`
+  - routers/deps → `backend/tests/integration/`
+  - worker pipeline → `backend/tests/e2e/`
+  - contracts/security → `backend/tests/regression/`
+- Run `pytest -m "unit or integration"` for focused work; full `pytest -q` before handoff.

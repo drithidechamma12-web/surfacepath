@@ -1,0 +1,51 @@
+---
+description: Red-green TDD workflow and required test suite structure for SurfacePath
+alwaysApply: true
+---
+
+# SurfacePath testing (red → green → refactor)
+
+## Always do this when changing behavior
+
+1. **Red**: write or update a failing test first under the correct suite folder.
+2. **Green**: implement the smallest change that makes the test pass.
+3. **Refactor**: clean up without changing behavior; keep tests green.
+4. Run the relevant marker suite before claiming done.
+
+## Suite layout (do not dump tests in a flat folder)
+
+| Suite | Path | Marker | Purpose |
+|-------|------|--------|---------|
+| Unit | `backend/tests/unit/` | `unit` | Pure functions, no HTTP |
+| Integration | `backend/tests/integration/` | `integration` | API + DB |
+| E2E | `backend/tests/e2e/` | `e2e` | Full scan pipeline |
+| Regression | `backend/tests/regression/` | `regression` | Contracts + security invariants |
+| Backend | any above | `backend` | All backend Python tests |
+
+Every new test file/function must use the correct `@pytest.mark.*` markers.
+
+## What must get a test
+
+- New/changed API route → integration (+ regression contract if response shape changes)
+- AuthZ / ownership / target policy → regression + integration
+- Service/helper logic → unit
+- Scan pipeline behavior → e2e (mock Nmap)
+
+## Commands
+
+```powershell
+$env:PYTHONPATH = (Get-Location).Path
+pytest -m unit
+pytest -m integration
+pytest -m e2e
+pytest -m regression
+pytest -m backend
+pytest -q
+```
+
+## Do not
+
+- Ship features without tests for the changed path
+- Accept raw Nmap args from clients (keep profile enum + regression test)
+- Skip private-target / ownership regression tests
+- Put secrets in tests; use fixtures in `conftest.py`

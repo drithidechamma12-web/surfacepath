@@ -1,0 +1,12 @@
+---
+description: Frontend React conventions; keep API client aligned with backend contracts
+globs: frontend/src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Frontend React
+
+- Talk only to `/api/v1` via `src/api/client.ts`.
+- Handle loading / empty / error states on pages.
+- If you change request/response usage, ensure matching backend regression/integration tests still pass.
+- Do not invent API fields; mirror OpenAPI / `docs/03-api-v1.md`.
