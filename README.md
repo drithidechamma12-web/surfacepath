@@ -106,6 +106,7 @@ More detail: [docs/01-architecture.md](docs/01-architecture.md) · [docs/03-api-
 - NetworkX graph and possible attack-path visualization
 - Scan history and PDF reports
 - React + Vite + TypeScript dashboard
+SurfacePath v1 is an authorized network assessment app. You get one place to discover hosts, review services, flag possible exposures, view a path graph, keep history, and download a PDF.
 
 ---
 
